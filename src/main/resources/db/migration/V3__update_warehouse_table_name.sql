@@ -1,0 +1,1 @@
+ALTER TABLE warehouse RENAME TO warehouses;
