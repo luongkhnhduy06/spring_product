@@ -12,5 +12,4 @@ public class DemoApplication {
 		TimeZone.setDefault(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
 		SpringApplication.run(DemoApplication.class, args);
 	}
-
 }
