@@ -1,14 +1,18 @@
 package com.example.demo.repository;
 
-
 import com.example.demo.entity.Warehouse;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface IWarehouseRepository {
     public Warehouse createWarehouse(Warehouse warehouse);
-    public Warehouse updateWarehouse(Long id, Warehouse warehouse);
-    public Warehouse getWarehouseById(Long id);
+
+    public Warehouse updateWarehouse(UUID id, Warehouse warehouse);
+
+    public Warehouse getWarehouseById(UUID id);
+
     public List<Warehouse> getAllWarehouses();
-    public void deleteWarehouse(Long id);
+
+    public void deleteWarehouse(UUID id);
 }

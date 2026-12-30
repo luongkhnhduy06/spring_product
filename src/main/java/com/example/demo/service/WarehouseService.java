@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @AllArgsConstructor
@@ -27,14 +28,14 @@ public class WarehouseService implements IWarehouseService {
 
     @Override
     @Transactional
-    public WarehouseResponse updateWarehouse(Long id, WarehouseRequest warehouseRequest) {
+    public WarehouseResponse updateWarehouse(UUID id, WarehouseRequest warehouseRequest) {
         Warehouse result= warehouseRepository.updateWarehouse(id, warehouseMapper.toEntity(warehouseRequest));
         return warehouseMapper.toResponse(result);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public WarehouseResponse getWarehouseById(Long id) {
+    public WarehouseResponse getWarehouseById(UUID id) {
         Warehouse result= warehouseRepository.getWarehouseById(id);
         return warehouseMapper.toResponse(result);
     }
@@ -48,7 +49,7 @@ public class WarehouseService implements IWarehouseService {
 
     @Override
     @Transactional
-    public void deleteWarehouse(Long id) {
+    public void deleteWarehouse(UUID id) {
         warehouseRepository.deleteWarehouse(id);
     }
 }

@@ -1,7 +1,9 @@
 package com.example.demo.dto.response;
 
+import java.util.UUID;
+
 public record WarehouseResponse(
-        Long id,
+        UUID id,
         String name,
         String code,
         String description,

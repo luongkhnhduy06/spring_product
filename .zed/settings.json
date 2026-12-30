@@ -1,0 +1,30 @@
+{
+  "auto_install_extensions": {
+    "java": true
+  },
+  "edit_predictions": {
+    "provider": "copilot",
+    "mode": "eager"
+  },
+  "lsp": {
+    "jdtls": {
+      "settings": {
+        "lombok_support": true,
+        "initialization_options": {
+          "settings": {
+            "java": {
+              "configuration": {
+                "updateBuildConfiguration": "interactive"
+              },
+              "import": {
+                "maven": {
+                  "enabled": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

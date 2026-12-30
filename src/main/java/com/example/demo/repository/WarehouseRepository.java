@@ -6,6 +6,7 @@ import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class WarehouseRepository implements IWarehouseRepository {
@@ -20,7 +21,7 @@ public class WarehouseRepository implements IWarehouseRepository {
     }
 
     @Override
-    public Warehouse updateWarehouse(Long id, Warehouse warehouse) {
+    public Warehouse updateWarehouse(UUID id, Warehouse warehouse) {
         Warehouse existingWarehouse = entityManager.find(Warehouse.class, id);
         if (existingWarehouse != null) {
             existingWarehouse.setName(warehouse.getName());
@@ -28,14 +29,13 @@ public class WarehouseRepository implements IWarehouseRepository {
             existingWarehouse.setDescription(warehouse.getDescription());
             existingWarehouse.setAddress(warehouse.getAddress());
             existingWarehouse.setManager(warehouse.getManager());
-            existingWarehouse.setIsActive(warehouse.getIsActive());
             entityManager.merge(existingWarehouse);
         }
         return existingWarehouse;
     }
 
     @Override
-    public Warehouse getWarehouseById(Long id) {
+    public Warehouse getWarehouseById(UUID id) {
         return entityManager.find(Warehouse.class, id);
     }
 
@@ -45,7 +45,7 @@ public class WarehouseRepository implements IWarehouseRepository {
     }
 
     @Override
-    public void deleteWarehouse(Long id) {
+    public void deleteWarehouse(UUID id) {
         Warehouse warehouse = entityManager.find(Warehouse.class, id);
         if (warehouse != null) {
             entityManager.remove(warehouse);

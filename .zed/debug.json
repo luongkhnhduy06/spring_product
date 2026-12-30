@@ -1,0 +1,10 @@
+[
+  {
+    "adapter": "Java",
+    "request": "launch",
+    "label": "Debug Spring Boot",
+    "mainClass": "com.example.demo.DemoApplication",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "stopOnEntry": false
+  }
+]

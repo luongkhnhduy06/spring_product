@@ -2,31 +2,24 @@ package com.example.demo.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
+import lombok.SuperBuilder;
+
+import com.example.demo.entity.commons.BaseEntity;
+
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+
 @Entity
 @Setter
 @Getter
 @NoArgsConstructor
-@AllArgsConstructor
-@Builder
+@SuperBuilder
 @Table(name = "products")
-public class Product {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-   @Column(nullable = false, unique = true, length = 50)
+public class Product extends BaseEntity {
+    @Column(nullable = false, unique = true, length = 50)
     private String sku;
 
     @Column(nullable = false, length = 150)
@@ -45,13 +38,4 @@ public class Product {
 
     @Column(nullable = false, length = 20)
     private String status;
-
-    @CreationTimestamp
-    @Column(updatable = false)
-    private LocalDateTime createdAt;
-
-    @UpdateTimestamp
-    private LocalDateTime updatedAt;
- 
-
-    }
+}

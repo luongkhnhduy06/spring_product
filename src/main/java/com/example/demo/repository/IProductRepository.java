@@ -1,10 +1,16 @@
 package com.example.demo.repository;
- import com.example.demo.entity.Product;
+
+import com.example.demo.entity.Product;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
+
 public interface IProductRepository {
     List<Product> findAll();
-    Optional<Product> findById(Long id);
+
+    Optional<Product> findById(UUID id);
+
     Product save(Product product);
-    void deleteById(Long id);
+
+    void deleteById(UUID id);
 }

@@ -2,7 +2,7 @@ package com.example.demo.repository;
 
 import java.util.List;
 import java.util.Optional;
-
+import java.util.UUID;
 import org.springframework.stereotype.Repository;
 
 import com.example.demo.entity.Product;
@@ -21,7 +21,7 @@ public class ProductRepository implements IProductRepository {
     }
 
     @Override
-    public Optional<Product> findById(Long id) {
+    public Optional<Product> findById(UUID id) {
         if (id == null) {
             return Optional.empty();
         }
@@ -40,7 +40,7 @@ public class ProductRepository implements IProductRepository {
     }
 
     @Override
-    public void deleteById(Long id) {
+    public void deleteById(UUID id) {
         Product product = en.find(Product.class, id);
         if (product != null) {
             en.remove(product);

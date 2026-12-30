@@ -1,24 +1,21 @@
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.SuperBuilder;
 
-import java.time.LocalDateTime;
+import com.example.demo.entity.commons.BaseEntity;
 
 @Entity
 @Table(name = "warehouses")
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
-public class Warehouse {
+@SuperBuilder
+public class Warehouse extends BaseEntity {
     // warehouse entity
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
     @Column(nullable = false)
     private String name;
     @Column(unique = true)
@@ -29,10 +26,4 @@ public class Warehouse {
     private String address;
     @Column(nullable = false)
     private String manager;
-    @Column(name = "is_active", columnDefinition = "BOOLEAN DEFAULT TRUE")
-    private Boolean isActive;
-    @Column(name = "created_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
-    private LocalDateTime createdAt;
-    @Column(name = "updated_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")
-    private LocalDateTime updatedAt;
 }
