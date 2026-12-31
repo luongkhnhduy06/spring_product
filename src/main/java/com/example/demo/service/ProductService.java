@@ -8,63 +8,60 @@ import org.springframework.transaction.annotation.Transactional;
 import com.example.demo.dto.request.ProductRequest;
 import com.example.demo.dto.response.ProductResponse;
 import com.example.demo.entity.Product;
-import com.example.demo.repository.ProductRepository;
+import com.example.demo.entity.exceptions.AppException;
+import com.example.demo.entity.exceptions.ErrorCode;
+import com.example.demo.mapper.IProductMapper;
+import com.example.demo.repository.IProductRepository;
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ProductService implements IProductService {
-    public final ProductRepository productRepository;
+    private final IProductRepository productRepository;
+    private final IProductMapper productMapper;
 
     @Override
     public List<ProductResponse> getAllProducts() {
         return productRepository.findAll()
                 .stream()
-                .map(this::toResponse)
+                .map(productMapper::toProductResponse)
                 .toList();
     }
 
     @Override
     public ProductResponse getProductById(UUID id) {
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy sản phẩm với id: " + id));
-        return toResponse(product);
+                .orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
+        return productMapper.toProductResponse(product);
     }
 
     @Override
     @Transactional
     public ProductResponse createProduct(ProductRequest request) {
         if (productRepository.existsBySku(request.sku())) {
-            throw new IllegalArgumentException("SKU đã tồn tại: " + request.sku());
+            throw new AppException(ErrorCode.DUPLICATE_PRODUCT_SKU);
         }
 
         String status = (request.stockQuantity() != null && request.stockQuantity() > 0)
                 ? "ACTIVE"
                 : "OUT_OF_STOCK";
 
-        Product product = Product.builder()
-                .sku(request.sku())
-                .name(request.name())
-                .description(request.description())
-                .price(request.price())
-                .stockQuantity(request.stockQuantity())
-                .imageUrl(request.imageUrl())
-                .status(status)
-                .build();
+        Product product = productMapper.toEntity(request);
+        product.setStatus(status);
 
         Product saved = productRepository.save(product);
-        return toResponse(saved);
+        return productMapper.toProductResponse(saved);
     }
 
     @Override
     @Transactional
     public ProductResponse updateProduct(UUID id, ProductRequest request) {
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy sản phẩm với id: " + id));
+                .orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
 
         if (!product.getSku().equals(request.sku()) && productRepository.existsBySku(request.sku())) {
-            throw new IllegalArgumentException("SKU đã tồn tại: " + request.sku());
+            throw new AppException(ErrorCode.DUPLICATE_PRODUCT_SKU);
         }
 
         product.setSku(request.sku());
@@ -76,30 +73,15 @@ public class ProductService implements IProductService {
         product.setStatus(request.stockQuantity() > 0 ? "ACTIVE" : "OUT_OF_STOCK");
 
         Product updated = productRepository.save(product);
-        return toResponse(updated);
+        return productMapper.toProductResponse(updated);
     }
 
     @Override
     @Transactional
     public void deleteProduct(UUID id) {
         if (productRepository.findById(id).isEmpty()) {
-            throw new IllegalArgumentException("Không tìm thấy sản phẩm với id: " + id);
+            throw new AppException(ErrorCode.PRODUCT_NOT_FOUND);
         }
         productRepository.deleteById(id);
-    }
-
-    private ProductResponse toResponse(Product product) {
-        return ProductResponse.builder()
-                .id(product.getId())
-                .sku(product.getSku())
-                .name(product.getName())
-                .description(product.getDescription())
-                .price(product.getPrice())
-                .stockQuantity(product.getStockQuantity())
-                .imageUrl(product.getImageUrl())
-                .status(product.getStatus())
-                .createdAt(product.getCreatedAt())
-                .updatedAt(product.getUpdatedAt())
-                .build();
     }
 }

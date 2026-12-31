@@ -13,4 +13,6 @@ public interface IProductRepository {
     Product save(Product product);
 
     void deleteById(UUID id);
+
+    boolean existsBySku(String sku);
 }
